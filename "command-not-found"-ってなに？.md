@@ -6,6 +6,8 @@
 
 背景は OS に依存せず Linux, macOS, Windows に共通する課題です．パソコンにコマンドをインストールすれば（一応）すぐに利用できるようになります．ただ，コマンドを利用するときに「そのコマンドのありかを正確に指定すれば」の話です．たとえば，M1 macOS にインストールした sbt のありかは  `/Users/wakita/Library/Application Support/Coursier/bin/sbt` です．ターミナルから，この長いコマンドを正確に入力すれば， `command not found` にはならないはずです．
 
+# パスとコマンドの実行
+
 ただ，正式でやたらに長いコマンドを毎回入力してられません．そこで，ぼくらをサポートしてくれる仕掛けが **パス** と呼ばれるものです．Mac と Linux のユーザはターミナルで `echo $PATH` を実行してみて下さい．Windows ユーザはターミナルから `path` を実行してみて下さい．以下は私の Mac での実行例です．
 
 ~~~
@@ -13,7 +15,9 @@
 ./bin:/Users/wakita/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Users/wakita/Dropbox/bin:/Users/wakita/.config/nvim/pack/bundle/start/fzf/bin:/Users/wakita/Library/Application Support/Coursier/bin
 ~~~
 
-これは `:` で区切ったフォルダ群のリストです．見にくいので改行してコメントを加えて整理したのものが以下です．結果は人によって多少異なります．
+これは `:` で区切ったフォルダのリストです．結果は人によって多少異なります．
+
+見にくいので改行して整理して，コメントを加えたものが以下です．
 
 ~~~
 😃 ~ % echo $PATH
@@ -30,7 +34,16 @@
 /Users/wakita/Library/Application Support/Coursier/bin  # Scala 関連のコマンドを cs がインストールした場所
 ~~~
 
+ターミナルからコマンド名を入力すると，システムはこれらのフォルダのどこかにないか探し，最初に見つかったものを起動します．たとえば，わたしの設定で `brew` コマンドを起動すると，最初に `/Users/wakita/.rbenv/shims` フォルダのなかを探すのですがここには `brew` は見つかりません．つぎに `/opt/homebrew/bin` のなかを探しと `brew` が見つかる．そこで「`/opt/homebrew/bin/brew` を起動する」という仕掛けです．
 
-## 参考ページ
+`sbt` コマンドを実行する場合は，`sbt` に対応したコマンドはパスのなかになかなか見つかりません．一番最後の `/Users/wakita/Library/Application Support/Coursier/bin` にようやく見つかって，それが起動されます．
 
-- [Windows ユーザ向けの説明](https://atmarkit.itmedia.co.jp/ait/articles/1805/11/news035.html)
+## で，Homebrew で **command not found** となるのは？
+
+Homebrew を適切にインストールすればパスに Homebrew 関連のフォルダが追加されるはずです．もしもパスに Homebrew 関連のフォルダが含まれていなければ，Homebrew 関連のコマンドを利用できません．`brew` コマンドを入力したときに `command not found` と表示されてうまくいかないのは **適切にインストール** していないためです．
+
+Homebrew をインストールすると，画面にいろんなものが表示されます．一番最後の10行くらいのところに，インストール後の作業のお願いが表示されます．この作業がパスの設定に該当します．この作業を怠れば Homebrew の機能が利用できません．英語を無視せずによく読んで下さい．
+
+（教育的ではないので）英語の内容の解説はしません．
+
+インストール後の作業をし終えても，インストール作業を実施したターミナルのウィンドウにはパス設定は更新されません．もうひとつ別のターミナルウィンドウを開いて試して下さい．新しいウィンドウではちゃんと利用できるはずです．
