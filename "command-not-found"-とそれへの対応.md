@@ -18,15 +18,15 @@
 ~~~
 😃 ~ % echo $PATH
 /Users/wakita/.rbenv/shims                              # Ruby の仮想機械の設定
-/opt/homebrew/bin                                       # Homebrew でインストールしたコマンドのありか
-/opt/homebrew/sbin                                      # Homebrew でインストールしたコマンドのありか
+/opt/homebrew/bin                                       # Homebrew がコマンドをインストールする場所
+/opt/homebrew/sbin                                      # Homebrew でコマンドをインストールする場所
 /usr/local/bin                                          # Linux や Mac に標準的な構成
 /usr/bin                                                # Linux や Mac に標準的な構成 
 /bin                                                    # Linux や Mac に標準的な構成
 /usr/sbin                                               # Linux や Mac に標準的な構成
 /sbin                                                   # Linux や Mac に標準的な構成
 /Users/wakita/Dropbox/bin                               # 脇田が Dropbox 上にインストールしたコマンド群
-/Users/wakita/.config/nvim/pack/bundle/start/fzf/bin    # 
+/Users/wakita/.config/nvim/pack/bundle/start/fzf/bin    # 脇田が使っている某マニアックなツールのありか
 /Users/wakita/Library/Application Support/Coursier/bin  # Scala 関連のコマンドを cs がインストールした場所
 ~~~
 
